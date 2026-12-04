@@ -1,0 +1,17 @@
+# PostGIS 版バックエンド用の DB コンテナ（任意）。
+# プロトタイプの必須経路ではない。API のデフォルトは SQLite で、
+# この compose は PostGIS へ移行するときの土台として用意している。
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shonan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-shonan_rpg}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis-data:/var/lib/postgresql/data
+
+volumes:
+  postgis-data:

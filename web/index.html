@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>湘南リアルRPG（プロトタイプ）</title>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <header>
+          <h1>湘南リアルRPG</h1>
+          <p class="subtitle">プロトタイプ / 個人用</p>
+          <div id="progress" class="progress">
+            <span id="level">Lv. -</span>
+            <div class="bar"><div id="xp-bar"></div></div>
+            <span id="xp-text">XP -</span>
+          </div>
+        </header>
+
+        <section class="panel">
+          <h2>現在地</h2>
+          <p id="location-status">未取得です。「現在地を取得」か、下のデモモードを使ってください。</p>
+          <button id="btn-geolocate" type="button">現在地を取得</button>
+          <label class="demo-toggle">
+            <input type="checkbox" id="demo-mode" />
+            デモモード（地図クリックで仮想の現在地を置く）
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>スポット</h2>
+          <select id="category-filter">
+            <option value="">すべてのカテゴリ</option>
+          </select>
+          <ul id="spot-list"></ul>
+        </section>
+
+        <section class="panel" id="detail-panel">
+          <h2>スポット詳細</h2>
+          <p id="detail-empty">地図のマーカーか一覧からスポットを選んでください。</p>
+          <div id="detail" hidden>
+            <h3 id="detail-name"></h3>
+            <p class="meta"><span id="detail-category"></span> / <span id="detail-distance"></span></p>
+            <p id="detail-description"></p>
+            <div id="detail-quest" class="quest"></div>
+            <button id="btn-checkin" type="button">チェックインする（200m以内）</button>
+            <p id="checkin-result" role="status"></p>
+          </div>
+        </section>
+
+        <footer>
+          <p class="notice">
+            スポットはサンプルデータであり、座標は目安です。実利用前に現地・公式情報で確認してください。
+            説明文は本プロジェクト用に自作したものです。
+          </p>
+          <p class="notice">地図データ: 地理院タイル（国土地理院）</p>
+        </footer>
+      </aside>
+      <main id="map"></main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
